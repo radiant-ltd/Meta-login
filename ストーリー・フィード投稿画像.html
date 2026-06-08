@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>UBASE Meta広告素材 印刷用</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0D1B2E;--red:#D9323B;--white:#F5F5F0;--gray:#9AA3B0;}
+body{font-family:'Noto Sans JP',sans-serif;background:#fff;color:#000;-webkit-font-smoothing:antialiased;}
+
+/* ── 各ページ A4縦 ── */
+.page{
+  width:210mm;min-height:297mm;
+  margin:0 auto;
+  padding:16mm 16mm 12mm;
+  display:flex;flex-direction:column;
+  gap:10mm;
+  page-break-after:always;
+  break-after:page;
+}
+.page:last-child{page-break-after:auto;}
+
+/* ── ページヘッダー ── */
+.page-header{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:3px solid var(--red);
+  padding-bottom:8px;
+  flex-shrink:0;
+}
+.page-header-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:4px;color:var(--navy);
+}
+.page-header-logo em{font-style:normal;color:var(--red);}
+.page-header-title{font-size:11px;color:#666;font-weight:700;letter-spacing:1px;}
+
+/* ── セクションラベル ── */
+.sec-label{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:10px;letter-spacing:4px;color:var(--red);
+  margin-bottom:6px;
+}
+.sec-title{font-size:18px;font-weight:900;color:var(--navy);margin-bottom:4px;}
+.sec-desc{font-size:11px;color:#666;line-height:1.7;margin-bottom:10px;}
+
+/* ── 広告カード ── */
+.ad-card{
+  border:1.5px solid #E0E0E0;
+  overflow:hidden;
+  break-inside:avoid;
+}
+.ad-card-header{
+  background:var(--navy);
+  padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ad-card-type{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.6);
+}
+.ad-card-name{font-size:13px;font-weight:700;color:#fff;}
+.ad-preview{
+  position:relative;overflow:hidden;
+  display:flex;align-items:stretch;
+}
+
+/* STORY プレビュー（縦長比率を表現） */
+.story-preview{
+  background:var(--navy);
+  width:100%;
+  aspect-ratio:9/14;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.story-grid{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 26px,rgba(255,255,255,.015) 26px,rgba(255,255,255,.015) 27px),
+    repeating-linear-gradient(90deg,transparent,transparent 26px,rgba(255,255,255,.015) 26px,rgba(255,255,255,.015) 27px);
+}
+.story-topbar{position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);}
+.story-leftbar{position:absolute;top:3px;left:0;width:2px;height:100%;background:rgba(217,50,59,.4);}
+
+/* STORY-A センター */
+.sa-center{text-align:center;position:relative;z-index:1;}
+.sa-redbar{width:28px;height:2px;background:var(--red);margin:0 auto 14px;}
+.sa-name{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:6px;color:var(--white);line-height:1;}
+.sa-name em{font-style:normal;color:var(--red);}
+.sa-dash{width:14px;height:1px;background:rgba(255,255,255,.15);margin:12px auto;}
+.sa-tag{font-size:10px;font-weight:700;color:var(--gray);line-height:1.7;letter-spacing:.5px;}
+.sa-tag em{font-style:normal;color:var(--red);}
+.sa-bottom{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:8px;color:rgba(255,255,255,.2);letter-spacing:2px;}
+
+/* STORY-B 分割 */
+.sb-split{position:absolute;top:0;right:0;width:40%;height:100%;background:var(--red);clip-path:polygon(20% 0,100% 0,100% 100%,0 100%);}
+.sb-bg{position:absolute;bottom:-10px;left:-6px;font-family:'Bebas Neue',sans-serif;font-size:130px;color:rgba(255,255,255,.025);line-height:1;user-select:none;}
+.sb-left{position:absolute;top:50%;left:5%;transform:translateY(-50%);width:54%;z-index:2;}
+.sb-eyebrow{font-family:'Bebas Neue',sans-serif;font-size:8px;letter-spacing:3px;color:rgba(217,50,59,.7);margin-bottom:10px;}
+.sb-name{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:3px;color:var(--white);line-height:.9;margin-bottom:14px;}
+.sb-name em{font-style:normal;color:var(--red);}
+.sb-line{width:20px;height:1.5px;background:rgba(255,255,255,.2);margin-bottom:12px;}
+.sb-tag{font-size:10px;font-weight:700;color:var(--gray);line-height:1.7;}
+.sb-tag em{font-style:normal;color:var(--red);}
+.sb-right{position:absolute;top:50%;right:0;transform:translateY(-50%);width:38%;z-index:2;text-align:center;}
+.sb-vert{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:4px;color:rgba(255,255,255,.6);writing-mode:vertical-rl;}
+
+/* FEED プレビュー 1:1 */
+.feed-preview{
+  width:100%;aspect-ratio:1;
+  position:relative;overflow:hidden;
+}
+
+/* FEED-A ダーク */
+.fa{background:var(--navy);}
+.fa-accent{position:absolute;top:0;right:0;width:44%;height:100%;background:#162340;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%);}
+.fa-topbar{position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);}
+.fa-leftbar{position:absolute;top:3px;left:0;width:2px;height:100%;background:var(--red);}
+.fa-bg{position:absolute;bottom:-8px;right:-6px;font-family:'Bebas Neue',sans-serif;font-size:90px;color:rgba(255,255,255,.022);line-height:1;}
+.fa-logo{position:absolute;top:10px;right:12px;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:3px;color:var(--white);}
+.fa-logo em{font-style:normal;color:var(--red);}
+.fa-main{position:absolute;top:36px;left:14px;right:14px;}
+.fa-eye{font-family:'Bebas Neue',sans-serif;font-size:7px;letter-spacing:2.5px;color:rgba(217,50,59,.65);margin-bottom:8px;}
+.fa-h1{font-size:16px;font-weight:900;color:var(--white);line-height:1.3;margin-bottom:8px;}
+.fa-h1 em{font-style:normal;color:var(--red);}
+.fa-body{font-size:9px;color:var(--gray);line-height:1.75;max-width:150px;}
+.fa-divider{position:absolute;bottom:48px;left:14px;right:14px;height:1px;background:rgba(255,255,255,.05);}
+.fa-bottom{position:absolute;bottom:10px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;}
+.fa-sub{font-size:7px;color:rgba(255,255,255,.2);line-height:1.75;}
+.fa-cta{background:var(--red);padding:6px 11px;font-size:7.5px;font-weight:700;color:#fff;clip-path:polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);white-space:nowrap;}
+
+/* FEED-B ライト */
+.fb{background:var(--white);}
+.fb-topbar{position:absolute;top:0;left:0;right:0;height:3px;background:var(--navy);}
+.fb-bottombar{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);}
+.fb-leftbar{position:absolute;top:3px;bottom:3px;left:0;width:2px;background:var(--red);}
+.fb-bg{position:absolute;bottom:-8px;right:-4px;font-family:'Bebas Neue',sans-serif;font-size:90px;color:rgba(13,27,46,.04);line-height:1;}
+.fb-logo{position:absolute;top:10px;left:14px;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:3px;color:var(--navy);}
+.fb-logo em{font-style:normal;color:var(--red);}
+.fb-main{position:absolute;top:36px;left:14px;right:14px;}
+.fb-eye{font-family:'Bebas Neue',sans-serif;font-size:7px;letter-spacing:2.5px;color:rgba(217,50,59,.7);margin-bottom:8px;}
+.fb-h1{font-size:16px;font-weight:900;color:var(--navy);line-height:1.3;margin-bottom:8px;}
+.fb-h1 em{font-style:normal;color:var(--red);}
+.fb-box{background:var(--navy);padding:10px 11px;margin-top:8px;}
+.fb-box p{font-size:9px;color:var(--white);line-height:1.75;font-weight:700;}
+.fb-box p em{font-style:normal;color:var(--red);}
+.fb-bottom{position:absolute;bottom:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;}
+.fb-sub{font-size:7px;color:var(--gray);line-height:1.75;}
+.fb-cta{background:var(--red);padding:6px 11px;font-size:7.5px;font-weight:700;color:#fff;clip-path:polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);white-space:nowrap;}
+
+/* ── コピー仕様テーブル ── */
+.spec-table{width:100%;border-collapse:collapse;font-size:11px;}
+.spec-table th{background:#F5F5F5;padding:6px 10px;text-align:left;font-size:10px;color:#444;font-weight:700;border:1px solid #E0E0E0;letter-spacing:.5px;}
+.spec-table td{padding:7px 10px;border:1px solid #E0E0E0;color:#222;line-height:1.6;vertical-align:top;}
+.spec-table tr:nth-child(even) td{background:#FAFAFA;}
+
+/* ── ページレイアウト用 ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8mm;}
+.ad-with-spec{display:flex;flex-direction:column;gap:6px;}
+
+@media print{
+  @page{size:A4 portrait;margin:0;}
+  body{background:#fff;}
+  .page{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .story-grid,.fa-bg,.fb-bg,.sb-bg{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ P1: ストーリーズ広告 ══ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-logo">U<em>B</em>ASE</div>
+    <div class="page-header-title">META広告素材 ／ STORIES ADS</div>
+  </div>
+
+  <div>
+    <div class="sec-label">STORIES ADS ／ 認知フェーズ</div>
+    <div class="sec-title">ストーリーズ広告 ― ABテスト用2パターン</div>
+    <div class="sec-desc">コピーは共通。デザインのみ変えてABテスト。「UBASEという名前と何者か」を刷り込む。</div>
+  </div>
+
+  <div class="two-col">
+
+    <!-- STORY-A -->
+    <div class="ad-with-spec">
+      <div class="ad-card">
+        <div class="ad-card-header">
+          <div>
+            <div class="ad-card-type">STORY-A ／ ABテスト</div>
+            <div class="ad-card-name">ロゴ中央・ミニマル型</div>
+          </div>
+        </div>
+        <div class="ad-preview">
+          <div class="story-preview">
+            <div class="story-grid"></div>
+            <div class="story-topbar"></div>
+            <div class="story-leftbar"></div>
+            <div class="sa-center">
+              <div class="sa-redbar"></div>
+              <div class="sa-name">U<em>B</em>ASE</div>
+              <div class="sa-dash"></div>
+              <div class="sa-tag">独立特化の<em>実践</em>コミュニティ</div>
+            </div>
+            <div class="sa-bottom">NAGOYA ／ 業務委託 ／ ¥0</div>
+          </div>
+        </div>
+      </div>
+      <table class="spec-table">
+        <tr><th>見出し</th><td>UBASE｜独立特化の実践コミュニティ</td></tr>
+        <tr><th>説明文</th><td>名古屋 ／ 業務委託 ／ ¥0</td></tr>
+        <tr><th>CTA</th><td>詳しくはこちら</td></tr>
+      </table>
+    </div>
+
+    <!-- STORY-B -->
+    <div class="ad-with-spec">
+      <div class="ad-card">
+        <div class="ad-card-header">
+          <div>
+            <div class="ad-card-type">STORY-B ／ ABテスト</div>
+            <div class="ad-card-name">分割レイアウト・圧倒感型</div>
+          </div>
+        </div>
+        <div class="ad-preview">
+          <div class="story-preview">
+            <div class="story-topbar"></div>
+            <div class="sb-split"></div>
+            <div class="sb-bg">UB</div>
+            <div class="sb-left">
+              <div class="sb-eyebrow">NAGOYA</div>
+              <div class="sb-name">U<em>B</em>ASE</div>
+              <div class="sb-line"></div>
+              <div class="sb-tag">独立特化の<br><em>実践</em>コミュニティ</div>
+            </div>
+            <div class="sb-right">
+              <div class="sb-vert">PRACTICAL COMMUNITY</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <table class="spec-table">
+        <tr><th>見出し</th><td>UBASE｜独立特化の実践コミュニティ</td></tr>
+        <tr><th>説明文</th><td>名古屋 ／ 業務委託 ／ ¥0</td></tr>
+        <tr><th>CTA</th><td>詳しくはこちら</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ P2: フィード広告 ══ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-logo">U<em>B</em>ASE</div>
+    <div class="page-header-title">META広告素材 ／ FEED ADS</div>
+  </div>
+
+  <div>
+    <div class="sec-label">FEED ADS ／ 流入フェーズ</div>
+    <div class="sec-title">フィード広告 ― ABテスト用2パターン</div>
+    <div class="sec-desc">変われていない自分への図星コピーでLPへ誘導。判断基準はCTRではなくLINE登録数・エントリー数。</div>
+  </div>
+
+  <div class="two-col">
+
+    <!-- FEED-A -->
+    <div class="ad-with-spec">
+      <div class="ad-card">
+        <div class="ad-card-header">
+          <div>
+            <div class="ad-card-type">FEED-A ／ 推奨スタート</div>
+            <div class="ad-card-name">問いかけ型（ダーク）</div>
+          </div>
+        </div>
+        <div class="ad-preview">
+          <div class="feed-preview fa">
+            <div class="fa-accent"></div>
+            <div class="fa-topbar"></div>
+            <div class="fa-leftbar"></div>
+            <div class="fa-bg">UB</div>
+            <div class="fa-logo">U<em>B</em>ASE</div>
+            <div class="fa-main">
+              <div class="fa-eye">FOR THOSE WHO WANT TO CHANGE</div>
+              <div class="fa-h1">変わりたいと<br>思い続けて、<br><em>何年経ちましたか。</em></div>
+              <div class="fa-body">一歩踏み出せない理由は、意志ではなく環境にあります。独立特化の実践コミュニティUBASEで、根本から変わる。</div>
+            </div>
+            <div class="fa-divider"></div>
+            <div class="fa-bottom">
+              <div class="fa-sub">名古屋 ／ 業務委託 ／ 完全無料<br>独立特化の実践コミュニティ</div>
+              <div class="fa-cta">詳しくはこちら</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <table class="spec-table">
+        <tr><th>メインテキスト</th><td>変わりたいと思い続けて、何年経ちましたか。一歩踏み出せない理由は、意志ではなく環境にあります。独立特化の実践コミュニティUBASEで、根本から変わる。名古屋 ／ 業務委託 ／ 完全無料。</td></tr>
+        <tr><th>見出し</th><td>変わりたいと思い続けて、何年経ちましたか。</td></tr>
+        <tr><th>説明文</th><td>名古屋 ／ 業務委託 ／ 完全無料</td></tr>
+        <tr><th>CTA</th><td>詳しくはこちら</td></tr>
+      </table>
+    </div>
+
+    <!-- FEED-B -->
+    <div class="ad-with-spec">
+      <div class="ad-card">
+        <div class="ad-card-header">
+          <div>
+            <div class="ad-card-type">FEED-B ／ ABテスト</div>
+            <div class="ad-card-name">満足度問いかけ型（ライト）</div>
+          </div>
+        </div>
+        <div class="ad-preview">
+          <div class="feed-preview fb">
+            <div class="fb-topbar"></div>
+            <div class="fb-bottombar"></div>
+            <div class="fb-leftbar"></div>
+            <div class="fb-bg">UB</div>
+            <div class="fb-logo">U<em>B</em>ASE</div>
+            <div class="fb-main">
+              <div class="fb-eye">ARE YOU REALLY SATISFIED?</div>
+              <div class="fb-h1">3ヶ月前の自分と、<br>今の自分は<br><em>変わりましたか？</em></div>
+              <div class="fb-box"><p>変わっていないなら、環境を変えるべき時かもしれません。<br><em>UBASEは、根本から人を変える。</em></p></div>
+            </div>
+            <div class="fb-bottom">
+              <div class="fb-sub">名古屋 ／ 業務委託<br>独立特化の実践コミュニティ</div>
+              <div class="fb-cta">詳しくはこちら</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <table class="spec-table">
+        <tr><th>メインテキスト</th><td>3ヶ月前の自分と、今の自分は変わりましたか？変わっていないなら、環境を変えるべき時かもしれません。UBASEは根本からマインドを変える独立特化の実践コミュニティです。名古屋 ／ 業務委託 ／ 完全無料。</td></tr>
+        <tr><th>見出し</th><td>3ヶ月前の自分と、今の自分は変わりましたか？</td></tr>
+        <tr><th>説明文</th><td>名古屋 ／ 業務委託 ／ 完全無料</td></tr>
+        <tr><th>CTA</th><td>詳しくはこちら</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
